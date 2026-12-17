@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pure Tone Painting & Maintenance | Sydney</title>
 <style>
+  #gallery-grid img { cursor: zoom-in; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,.88); align-items: center; justify-content: center;
+  padding: 30px; padding-top: calc(30px + env(safe-area-inset-top,0px));
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 90vh; border-radius: 10px; }
+.lightbox-close {
+  position: absolute; top: calc(18px + env(safe-area-inset-top,0px)); right: 20px;
+  color: #fff; font-size: 34px; cursor: pointer; line-height: 1; background:none; border:none;
+}
 :root {
   --orange: #0F7FD1;
   --orange-dark: #0B5FA5;
@@ -34,7 +46,11 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(78px + env(safe-area-inset-top, 0px)); }
-body {
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+  body {
   margin: 0; background: var(--cream); color: var(--ink);
   font-family: 'Helvetica Neue', Arial, sans-serif;
   padding-top: env(safe-area-inset-top, 0px);
