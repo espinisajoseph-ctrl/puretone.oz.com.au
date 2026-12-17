@@ -360,6 +360,16 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
 <a class="float-wa" href="https://wa.me/61406292715" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
 <script>
+  const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+document.querySelectorAll('#gallery-grid img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.src;
+    lightbox.classList.add('open');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 // Gallery filter
 const filters = document.querySelectorAll('.filter-btn');
 const cards = document.querySelectorAll('#gallery-grid .gcard');
