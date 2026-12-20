@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,147 +34,553 @@
   --border: #3a332c;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(78px + env(safe-area-inset-top, 0px)); }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(78px + env(safe-area-inset-top, 0px));
+}
 body {
-  margin: 0; background: var(--cream); color: var(--ink);
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
   font-family: 'Helvetica Neue', Arial, sans-serif;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-body::before { content:""; position:fixed; inset:0 0 auto; height: env(safe-area-inset-top,0px); z-index: 50; background: var(--ink); }
+body::before {
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height: env(safe-area-inset-top,0px);
+  z-index: 50;
+  background: var(--ink);
+}
 a { color: inherit; }
 img { max-width: 100%; display:block; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
 header {
-  position: sticky; top: 0; z-index: 40;
-  background: var(--ink); color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ink);
+  color: #fff;
   padding-top: env(safe-area-inset-top, 0px);
 }
-.nav { display:flex; align-items:center; justify-content:space-between; padding: 12px 20px; max-width:1100px; margin:0 auto; }
-.brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px; }
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 20px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
 .brand img { width:40px; height:40px; border-radius:8px; }
 .navlinks { display:flex; gap:22px; font-size:14px; font-weight:600; }
 .navlinks a { text-decoration:none; opacity:.9; }
 .navlinks a:hover { color: var(--orange); opacity:1; }
-.navcta { background: var(--orange); color:#fff; padding:9px 16px; border-radius:30px; font-weight:700; text-decoration:none; font-size:14px; white-space:nowrap; }
-.hamb { display:none; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; }
+.navcta {
+  background: var(--orange);
+  color:#fff;
+  padding:9px 16px;
+  border-radius:30px;
+  font-weight:700;
+  text-decoration:none;
+  font-size:14px;
+  white-space:nowrap;
+}
+.hamb {
+  display:none;
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:26px;
+  cursor:pointer;
+}
 
 .hero {
   background: #ffffff;
-  color: var(--orange-dark); padding: 64px 0 56px; position:relative; overflow:hidden;
+  color: var(--orange-dark);
+  padding: 64px 0 56px;
+  position:relative;
+  overflow:hidden;
   border-bottom: 1px solid var(--border);
 }
 .hero::after {
-  content:""; position:absolute; right:-80px; top:-80px; width:360px; height:360px;
+  content:"";
+  position:absolute;
+  right:-80px;
+  top:-80px;
+  width:360px;
+  height:360px;
   background: radial-gradient(circle, rgba(15,127,209,.18), transparent 70%);
 }
-.hero-inner { display:flex; align-items:center; gap:40px; flex-wrap:wrap; position:relative; z-index:1; }
+.hero-inner {
+  display:flex;
+  align-items:center;
+  gap:40px;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:1;
+}
 .hero-text { flex:1; min-width:280px; }
-.hero-text .tag { display:inline-block; background: rgba(15,127,209,.1); color: var(--orange-dark); padding:6px 14px; border-radius:20px; font-size:13px; font-weight:700; margin-bottom:16px; }
-.hero-text h1 { font-size: clamp(30px, 5vw, 48px); line-height:1.08; margin:0 0 16px; font-weight:900; color: var(--ink); }
+.hero-text .tag {
+  display:inline-block;
+  background: rgba(15,127,209,.1);
+  color: var(--orange-dark);
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:16px;
+}
+.hero-text h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height:1.08;
+  margin:0 0 16px;
+  font-weight:900;
+  color: var(--ink);
+}
 .hero-text h1 span { color: var(--orange); }
-.hero-text p { font-size:17px; line-height:1.55; max-width:480px; color: var(--ink-soft); margin:0 0 26px; }
+.hero-text p {
+  font-size:17px;
+  line-height:1.55;
+  max-width:480px;
+  color: var(--ink-soft);
+  margin:0 0 26px;
+}
 .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
-.btn { padding:13px 26px; border-radius:30px; font-weight:800; text-decoration:none; font-size:15px; display:inline-flex; align-items:center; gap:8px; border:none; cursor:pointer; }
+.btn {
+  padding:13px 26px;
+  border-radius:30px;
+  font-weight:800;
+  text-decoration:none;
+  font-size:15px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:none;
+  cursor:pointer;
+}
 .btn-light { background: var(--orange); color: #fff; }
-.btn-outline { background: transparent; color: var(--orange-dark); border:2px solid var(--orange); }
-.hero-logo { width:190px; flex-shrink:0; filter: drop-shadow(0 10px 25px rgba(0,0,0,.25)); }
+.btn-outline {
+  background: transparent;
+  color: var(--orange-dark);
+  border:2px solid var(--orange);
+}
+.hero-logo {
+  width:190px;
+  flex-shrink:0;
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,.25));
+}
 
 .band { padding: 60px 0; }
 .band-alt { background: var(--card); }
-.band-blue { background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%); }
+.band-blue {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+}
 .band-blue .eyebrow { color: #cdeaff; }
 .band-blue .section-title { color: #fff; }
 .band-blue .section-sub { color: rgba(255,255,255,.85); }
-.band-blue .service-card { background: #ffffff; border-color: rgba(255,255,255,.4); }
+.band-blue .service-card {
+  background: #ffffff;
+  border-color: rgba(255,255,255,.4);
+}
 .band-blue .service-card h3 { color: var(--ink); }
 .band-blue .service-card p { color: var(--ink-soft); }
 .band-blue .service-card .ic { background: var(--orange); color: #fff; }
-h2.section-title { font-size: clamp(26px,4vw,34px); font-weight:900; margin:0 0 8px; }
-.section-sub { color: var(--ink-soft); font-size:15px; margin:0 0 32px; max-width:560px; }
-.eyebrow { color: var(--orange); font-weight:800; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px; }
+h2.section-title {
+  font-size: clamp(26px,4vw,34px);
+  font-weight:900;
+  margin:0 0 8px;
+}
+.section-sub {
+  color: var(--ink-soft);
+  font-size:15px;
+  margin:0 0 32px;
+  max-width:560px;
+}
+.eyebrow {
+  color: var(--orange);
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
 
-.services-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
-.service-card { background: var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
-.service-card .ic { width:46px; height:46px; border-radius:12px; background: var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:14px; }
+.services-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.service-card {
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+}
+.service-card .ic {
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  background: var(--orange);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  margin-bottom:14px;
+}
 .service-card h3 { margin:0 0 8px; font-size:17px; }
-.service-card p { margin:0; font-size:14px; color:var(--ink-soft); line-height:1.5; }
+.service-card p {
+  margin:0;
+  font-size:14px;
+  color:var(--ink-soft);
+  line-height:1.5;
+}
 
-.filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
-.filter-btn { padding:9px 18px; border-radius:24px; border:2px solid var(--border); background:transparent; color:var(--ink); font-weight:700; font-size:13.5px; cursor:pointer; }
-.filter-btn.active { background: var(--ink); color:#fff; border-color: var(--ink); }
+.filters {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+.filter-btn {
+  padding:9px 18px;
+  border-radius:24px;
+  border:2px solid var(--border);
+  background:transparent;
+  color:var(--ink);
+  font-weight:700;
+  font-size:13.5px;
+  cursor:pointer;
+}
+.filter-btn.active {
+  background: var(--ink);
+  color:#fff;
+  border-color: var(--ink);
+}
 
-.gallery-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:22px; }
-.gcard { background: var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; }
+.gallery-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap:22px;
+}
+.gcard {
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
 .gcard .pair { display:grid; grid-template-columns:1fr 1fr; }
 .gcard .pair figure { margin:0; position:relative; }
-.gcard .pair img { width:100%; height:170px; object-fit:cover; }
-.gcard .pair figcaption { position:absolute; top:8px; left:8px; background:rgba(0,0,0,.65); color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:20px; letter-spacing:.5px; }
-.gcard .single img { width:100%; height:280px; object-fit:cover; }
+.gcard .pair img {
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+.gcard .pair figcaption {
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:rgba(0,0,0,.65);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  padding:3px 9px;
+  border-radius:20px;
+  letter-spacing:.5px;
+}
+.gcard .single img {
+  width:100%;
+  height:280px;
+  object-fit:cover;
+}
 .gcard .meta { padding:16px 18px; }
-.gcard .meta .cat { color: var(--orange); font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:.8px; }
+.gcard .meta .cat {
+  color: var(--orange);
+  font-weight:800;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+}
 .gcard .meta h4 { margin:6px 0 4px; font-size:16px; }
-.gcard .meta p { margin:0; font-size:13.5px; color:var(--ink-soft); }
+.gcard .meta p {
+  margin:0;
+  font-size:13.5px;
+  color:var(--ink-soft);
+}
 
-.about { display:flex; gap:40px; flex-wrap:wrap; align-items:center; }
+/* OUR WORK - CLICKABLE IMAGES */
+#gallery-grid .gcard img {
+  cursor: zoom-in;
+}
+
+/* FULL SCREEN IMAGE VIEWER */
+#gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px 24px;
+  background: rgba(0, 0, 0, .94);
+}
+#gallery-lightbox.is-open {
+  display: flex;
+}
+#gallery-lightbox .lightbox-image {
+  display: block;
+  max-width: min(96vw, 1600px);
+  max-height: calc(100vh - 90px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: zoom-out;
+  box-shadow: 0 12px 48px rgba(0,0,0,.45);
+}
+#gallery-lightbox .lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+#gallery-lightbox .lightbox-close:hover {
+  background: rgba(255,255,255,.25);
+}
+#gallery-lightbox .lightbox-caption {
+  position: absolute;
+  left: 20px;
+  right: 80px;
+  top: 25px;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.about {
+  display:flex;
+  gap:40px;
+  flex-wrap:wrap;
+  align-items:center;
+}
 .about-text { flex:1; min-width:280px; }
-.about-text p { color: var(--ink-soft); line-height:1.65; font-size:15.5px; }
+.about-text p {
+  color: var(--ink-soft);
+  line-height:1.65;
+  font-size:15.5px;
+}
 .badges { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
-.badge { background: var(--orange); color:#fff; padding:8px 14px; border-radius:20px; font-weight:800; font-size:13px; }
-.about-photos { flex:1.2; min-width:280px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.about-photos img { border-radius:14px; width:100%; height:160px; object-fit:cover; }
-.about-photos img:first-child { grid-column:1/3; height:220px; }
+.badge {
+  background: var(--orange);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:20px;
+  font-weight:800;
+  font-size:13px;
+}
+.about-photos {
+  flex:1.2;
+  min-width:280px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.about-photos img {
+  border-radius:14px;
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+.about-photos img:first-child {
+  grid-column:1/3;
+  height:220px;
+}
 
-.quote-wrap { display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:start; }
+.quote-wrap {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:40px;
+  align-items:start;
+}
 .quote-info h2 { margin-top:0; }
-.info-row { display:flex; gap:12px; align-items:flex-start; margin-bottom:18px; }
-.info-row .ic { width:38px; height:38px; border-radius:10px; background:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:17px; }
+.info-row {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-bottom:18px;
+}
+.info-row .ic {
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:var(--orange);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:17px;
+}
 .info-row strong { display:block; font-size:14px; }
 .info-row span { font-size:14px; color:var(--ink-soft); }
 
-form.quote-form { background: var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; }
+form.quote-form {
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px;
+}
 .field { margin-bottom:16px; }
-.field label { display:block; font-weight:700; font-size:13.5px; margin-bottom:6px; }
+.field label {
+  display:block;
+  font-weight:700;
+  font-size:13.5px;
+  margin-bottom:6px;
+}
 .field input, .field select, .field textarea {
-  width:100%; padding:11px 13px; border-radius:10px; border:1.5px solid var(--border);
-  font-size:14.5px; background: var(--cream); color: var(--ink); font-family:inherit;
+  width:100%;
+  padding:11px 13px;
+  border-radius:10px;
+  border:1.5px solid var(--border);
+  font-size:14.5px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family:inherit;
 }
 .field textarea { resize:vertical; min-height:90px; }
 .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .chips { display:flex; flex-wrap:wrap; gap:8px; }
-.chip { border:1.5px solid var(--border); border-radius:20px; padding:7px 14px; font-size:13px; font-weight:700; cursor:pointer; background:var(--cream); }
-.chip.sel { background: var(--orange); color:#fff; border-color:var(--orange); }
-.filefield { border:2px dashed var(--border); border-radius:12px; padding:16px; text-align:center; font-size:13.5px; color:var(--ink-soft); background:var(--cream); }
+.chip {
+  border:1.5px solid var(--border);
+  border-radius:20px;
+  padding:7px 14px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--cream);
+}
+.chip.sel {
+  background: var(--orange);
+  color:#fff;
+  border-color:var(--orange);
+}
+.filefield {
+  border:2px dashed var(--border);
+  border-radius:12px;
+  padding:16px;
+  text-align:center;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  background:var(--cream);
+}
 .filefield input { margin-top:8px; }
 .submit-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; }
-.btn-orange { background: var(--orange); color:#fff; flex:1; justify-content:center; min-width:160px; }
-.btn-dark { background: var(--ink); color:#fff; flex:1; justify-content:center; min-width:160px; }
+.btn-orange {
+  background: var(--orange);
+  color:#fff;
+  flex:1;
+  justify-content:center;
+  min-width:160px;
+}
+.btn-dark {
+  background: var(--ink);
+  color:#fff;
+  flex:1;
+  justify-content:center;
+  min-width:160px;
+}
 .hint { font-size:12.5px; color:var(--ink-soft); margin-top:10px; }
 
-footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe-area-inset-bottom,0px)); }
-.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; font-size:13.5px; }
-.foot-inner .fbrand { display:flex; align-items:center; gap:10px; font-weight:800; }
+footer {
+  background: var(--ink);
+  color:#eee;
+  padding:36px 0 calc(28px + env(safe-area-inset-bottom,0px));
+}
+.foot-inner {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  font-size:13.5px;
+}
+.foot-inner .fbrand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+}
 .foot-inner .fbrand img { width:32px; height:32px; border-radius:7px; }
-.foot-links a { color:#cfc5b4; text-decoration:none; margin-left:16px; }
-
-.float-wa { position:fixed; bottom: calc(20px + env(safe-area-inset-bottom,0px)); right:20px; z-index:45;
-  background:#25D366; color:#fff; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-  font-size:26px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.3); }
+.foot-links a {
+  color:#cfc5b4;
+  text-decoration:none;
+  margin-left:16px;
+}
+.float-wa {
+  position:fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom,0px));
+  right:20px;
+  z-index:45;
+  background:#25D366;
+  color:#fff;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  text-decoration:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.3);
+}
 
 @media (max-width: 760px) {
   .navlinks { display:none; }
   .quote-wrap { grid-template-columns:1fr; }
   .row2 { grid-template-columns:1fr; }
   .gcard .pair img { height:130px; }
+
+  #gallery-lightbox {
+    padding: 58px 10px 14px;
+  }
+  #gallery-lightbox .lightbox-image {
+    max-width: 100%;
+    max-height: calc(100vh - 82px);
+  }
+  #gallery-lightbox .lightbox-close {
+    top: 8px;
+    right: 10px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="nav">
-    <div class="brand"><img src="logo.png" alt="Pure Tone logo"> PURE TONE</div>
+    <div class="brand">
+      <img src="logo.png" alt="Pure Tone logo">
+      PURE TONE
+    </div>
     <nav class="navlinks">
       <a href="#services">Services</a>
       <a href="#gallery">Our Work</a>
@@ -205,10 +612,26 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
     <h2 class="section-title">Services</h2>
     <p class="section-sub">General residential and commercial painting, with close attention to detail.</p>
     <div class="services-grid">
-      <div class="service-card"><div class="ic">🏠</div><h3>Interior Painting</h3><p>Walls, ceilings, stairwells and trims, with professional prep and full surface protection.</p></div>
-      <div class="service-card"><div class="ic">🎨</div><h3>Exterior & Facades</h3><p>Complete facade renewal, built to handle Sydney weather.</p></div>
-      <div class="service-card"><div class="ic">🪟</div><h3>Windows & Trims</h3><p>Restoration of timber window frames, sanding, filling and painting.</p></div>
-      <div class="service-card"><div class="ic">🛠️</div><h3>Maintenance</h3><p>Touch-ups, minor repairs and preventative paint maintenance.</p></div>
+      <div class="service-card">
+        <div class="ic">🏠</div>
+        <h3>Interior Painting</h3>
+        <p>Walls, ceilings, stairwells and trims, with professional prep and full surface protection.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic">🎨</div>
+        <h3>Exterior & Facades</h3>
+        <p>Complete facade renewal, built to handle Sydney weather.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic">🪟</div>
+        <h3>Windows & Trims</h3>
+        <p>Restoration of timber window frames, sanding, filling and painting.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic">🛠️</div>
+        <h3>Maintenance</h3>
+        <p>Touch-ups, minor repairs and preventative paint maintenance.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -218,53 +641,118 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
     <div class="eyebrow">Before & after</div>
     <h2 class="section-title">Our Work</h2>
     <p class="section-sub">Filter by job type to see real examples of completed projects.</p>
+
     <div class="filters" id="filters">
       <button class="filter-btn active" data-f="all">All</button>
       <button class="filter-btn" data-f="windows">Windows</button>
       <button class="filter-btn" data-f="interior">Interior</button>
       <button class="filter-btn" data-f="exterior">Exterior</button>
     </div>
+
     <div class="gallery-grid" id="gallery-grid">
 
       <div class="gcard" data-cat="windows">
         <div class="pair">
-          <figure><img src="ventana-antes-1.jpg" alt="Before"><figcaption>BEFORE</figcaption></figure>
-          <figure><img src="ventana-despues-1.jpg" alt="After"><figcaption>AFTER</figcaption></figure>
+          <figure>
+            <img src="ventana-antes-1.jpg" alt="Before">
+            <figcaption>BEFORE</figcaption>
+          </figure>
+          <figure>
+            <img src="ventana-despues-1.jpg" alt="After">
+            <figcaption>AFTER</figcaption>
+          </figure>
         </div>
-        <div class="meta"><div class="cat">Windows</div><h4>Window Frame Restoration</h4><p>Sanding, filling and painting an exterior frame on exposed brick.</p></div>
+        <div class="meta">
+          <div class="cat">Windows</div>
+          <h4>Window Frame Restoration</h4>
+          <p>Sanding, filling and painting an exterior frame on exposed brick.</p>
+        </div>
       </div>
 
       <div class="gcard" data-cat="windows">
         <div class="pair">
-          <figure><img src="ventana-antes-2.jpg" alt="Before"><figcaption>BEFORE</figcaption></figure>
-          <figure><img src="ventana-despues-2.jpg" alt="After"><figcaption>AFTER</figcaption></figure>
+          <figure>
+            <img src="ventana-antes-2.jpg" alt="Before">
+            <figcaption>BEFORE</figcaption>
+          </figure>
+          <figure>
+            <img src="ventana-despues-2.jpg" alt="After">
+            <figcaption>AFTER</figcaption>
+          </figure>
         </div>
-        <div class="meta"><div class="cat">Windows</div><h4>Sill & Frame Painting</h4><p>Prepping weathered timber and finishing in crisp white.</p></div>
+        <div class="meta">
+          <div class="cat">Windows</div>
+          <h4>Sill & Frame Painting</h4>
+          <p>Prepping weathered timber and finishing in crisp white.</p>
+        </div>
       </div>
 
       <div class="gcard" data-cat="windows">
-        <div class="single"><img src="ventana-despues-3-mirador.jpg" alt="Finished bay window"></div>
-        <div class="meta"><div class="cat">Windows</div><h4>Bay Window</h4><p>Full finish on a brick facade bay window.</p></div>
+        <div class="single">
+          <img src="ventana-despues-3-mirador.jpg" alt="Finished bay window">
+        </div>
+        <div class="meta">
+          <div class="cat">Windows</div>
+          <h4>Bay Window</h4>
+          <p>Full finish on a brick facade bay window.</p>
+        </div>
       </div>
 
       <div class="gcard" data-cat="interior">
-        <div class="single"><img src="interior-pasillo.jpg" alt="Painted interior hallway"></div>
-        <div class="meta"><div class="cat">Interior</div><h4>Hallway & Staircase</h4><p>Interior painting with full surface protection throughout the job.</p></div>
+        <div class="single">
+          <img src="interior-pasillo.jpg" alt="Painted interior hallway">
+        </div>
+        <div class="meta">
+          <div class="cat">Interior</div>
+          <h4>Hallway & Staircase</h4>
+          <p>Interior painting with full surface protection throughout the job.</p>
+        </div>
       </div>
 
       <div class="gcard" data-cat="exterior">
-        <div class="single"><img src="fachada-azul.jpg" alt="Facade with blue trims"></div>
-        <div class="meta"><div class="cat">Exterior</div><h4>Facade with Sky Blue Trims</h4><p>Trim and frame renewal on a light-coloured facade.</p></div>
+        <div class="single">
+          <img src="fachada-azul.jpg" alt="Facade with blue trims">
+        </div>
+        <div class="meta">
+          <div class="cat">Exterior</div>
+          <h4>Facade with Sky Blue Trims</h4>
+          <p>Trim and frame renewal on a light-coloured facade.</p>
+        </div>
       </div>
 
       <div class="gcard" data-cat="exterior">
-        <div class="single"><img src="fachada-crema.jpg" alt="Finished house facade"></div>
-        <div class="meta"><div class="cat">Exterior</div><h4>Full Residential Facade</h4><p>Complete exterior repaint in cream tones with timber deck.</p></div>
+        <div class="single">
+          <img src="fachada-crema.jpg" alt="Finished house facade">
+        </div>
+        <div class="meta">
+          <div class="cat">Exterior</div>
+          <h4>Full Residential Facade</h4>
+          <p>Complete exterior repaint in cream tones with timber deck.</p>
+        </div>
       </div>
 
     </div>
   </div>
 </section>
+
+<!-- FULL SCREEN IMAGE VIEWER: OUR WORK ONLY -->
+<div id="gallery-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Expanded project photograph"
+     aria-hidden="true">
+
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+
+  <button class="lightbox-close"
+          type="button"
+          aria-label="Close enlarged image">&times;</button>
+
+  <img class="lightbox-image"
+       id="lightbox-image"
+       src=""
+       alt="">
+</div>
 
 <section class="band" id="about">
   <div class="wrap about">
@@ -278,6 +766,7 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
         <span class="badge">✔ Insured Work</span>
       </div>
     </div>
+
     <div class="about-photos">
       <img src="equipo-2.jpg" alt="Team working with a ladder">
       <img src="equipo-1.jpg" alt="Painting a window frame">
@@ -292,18 +781,43 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
       <div class="eyebrow">Get a Quote</div>
       <h2>Tell us about your project</h2>
       <p class="section-sub">Fill out the form and we'll send you a quote. Choose to hear back by email or WhatsApp.</p>
-      <div class="info-row"><div class="ic">📧</div><div><strong>Email</strong><span>puretone.oz@gmail.com</span></div></div>
-      <div class="info-row"><div class="ic">📱</div><div><strong>Phone / WhatsApp</strong><span>+61 406 292 715</span></div></div>
-      <div class="info-row"><div class="ic">📍</div><div><strong>Service Area</strong><span>Sydney & surrounding areas</span></div></div>
+
+      <div class="info-row">
+        <div class="ic">📧</div>
+        <div><strong>Email</strong><span>puretone.oz@gmail.com</span></div>
+      </div>
+      <div class="info-row">
+        <div class="ic">📱</div>
+        <div><strong>Phone / WhatsApp</strong><span>+61 406 292 715</span></div>
+      </div>
+      <div class="info-row">
+        <div class="ic">📍</div>
+        <div><strong>Service Area</strong><span>Sydney & surrounding areas</span></div>
+      </div>
     </div>
 
     <form class="quote-form" id="quoteForm">
       <div class="row2">
-        <div class="field"><label>Full Name</label><input type="text" id="q_name" required></div>
-        <div class="field"><label>Phone Number</label><input type="tel" id="q_phone" required></div>
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="q_name" required>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" id="q_phone" required>
+        </div>
       </div>
-      <div class="field"><label>Email Address</label><input type="email" id="q_email"></div>
-      <div class="field"><label>Address / Suburb</label><input type="text" id="q_address"></div>
+
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="q_email">
+      </div>
+
+      <div class="field">
+        <label>Address / Suburb</label>
+        <input type="text" id="q_address">
+      </div>
+
       <div class="field">
         <label>Type of Job</label>
         <div class="chips" id="workChips">
@@ -313,7 +827,12 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
           <div class="chip" data-v="Maintenance">Maintenance</div>
         </div>
       </div>
-      <div class="field"><label>Describe what you'd like painted</label><textarea id="q_desc" placeholder="E.g. paint the living room and 2 bedrooms, approx 3x3m..."></textarea></div>
+
+      <div class="field">
+        <label>Describe what you'd like painted</label>
+        <textarea id="q_desc" placeholder="E.g. paint the living room and 2 bedrooms, approx 3x3m..."></textarea>
+      </div>
+
       <div class="field">
         <label>Photos of the job</label>
         <div class="filefield">
@@ -321,10 +840,12 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
           <input type="file" id="q_photos" accept="image/*" multiple>
         </div>
       </div>
+
       <div class="submit-row">
         <button type="button" class="btn btn-orange" id="sendEmail">✉️ Send by Email</button>
         <button type="button" class="btn btn-dark" id="sendWA">💬 Send via WhatsApp</button>
       </div>
+
       <p class="hint">If you attached photos, remember to add them manually in your email or WhatsApp app before sending — they'll open with your message already written.</p>
     </form>
   </div>
@@ -332,7 +853,10 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
 
 <footer>
   <div class="wrap foot-inner">
-    <div class="fbrand"><img src="logo.png" alt="logo"> PURE TONE PAINTING & MAINTENANCE</div>
+    <div class="fbrand">
+      <img src="logo.png" alt="logo">
+      PURE TONE PAINTING & MAINTENANCE
+    </div>
     <div class="foot-links">
       <a href="#services">Services</a>
       <a href="#gallery">Our Work</a>
@@ -341,56 +865,157 @@ footer { background: var(--ink); color:#eee; padding:36px 0 calc(28px + env(safe
   </div>
 </footer>
 
-<a class="float-wa" href="https://wa.me/61406292715" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a class="float-wa"
+   href="https://wa.me/61406292715"
+   target="_blank"
+   rel="noopener"
+   aria-label="WhatsApp">💬</a>
 
 <script>
-// Gallery filter
+// GALLERY FILTER
 const filters = document.querySelectorAll('.filter-btn');
 const cards = document.querySelectorAll('#gallery-grid .gcard');
+
 filters.forEach(btn => {
   btn.addEventListener('click', () => {
     filters.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+
     const f = btn.dataset.f;
+
     cards.forEach(c => {
-      c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+      c.style.display =
+        (f === 'all' || c.dataset.cat === f) ? '' : 'none';
     });
   });
 });
 
-// Work type chips (multi-select)
-const chips = document.querySelectorAll('#workChips .chip');
-chips.forEach(ch => ch.addEventListener('click', () => ch.classList.toggle('sel')));
+// ENLARGE IMAGES IN OUR WORK ONLY
+const galleryLightbox = document.getElementById('gallery-lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = galleryLightbox.querySelector('.lightbox-close');
 
+function closeGalleryLightbox() {
+  galleryLightbox.classList.remove('is-open');
+  galleryLightbox.setAttribute('aria-hidden', 'true');
+  lightboxImage.src = '';
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('#gallery-grid .gcard img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImage.src = img.currentSrc || img.src;
+    lightboxImage.alt = img.alt || 'Project photograph';
+
+    const cardTitle =
+      img.closest('.gcard')?.querySelector('.meta h4')?.textContent || '';
+
+    const label =
+      img.closest('figure')?.querySelector('figcaption')?.textContent || '';
+
+    lightboxCaption.textContent =
+      [cardTitle, label].filter(Boolean).join(' — ');
+
+    galleryLightbox.classList.add('is-open');
+    galleryLightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lightboxClose.focus();
+  });
+});
+
+// CLOSE WITH X
+lightboxClose.addEventListener('click', closeGalleryLightbox);
+
+// CLOSE WHEN CLICKING OUTSIDE THE IMAGE
+galleryLightbox.addEventListener('click', event => {
+  if (
+    event.target === galleryLightbox ||
+    event.target === lightboxImage
+  ) {
+    closeGalleryLightbox();
+  }
+});
+
+// CLOSE WITH ESCAPE KEY
+document.addEventListener('keydown', event => {
+  if (
+    event.key === 'Escape' &&
+    galleryLightbox.classList.contains('is-open')
+  ) {
+    closeGalleryLightbox();
+  }
+});
+
+// WORK TYPE CHIPS
+const chips = document.querySelectorAll('#workChips .chip');
+
+chips.forEach(ch => {
+  ch.addEventListener('click', () => {
+    ch.classList.toggle('sel');
+  });
+});
+
+// BUILD QUOTE MESSAGE
 function buildMessage() {
-  const name = document.getElementById('q_name').value || '(no name)';
-  const phone = document.getElementById('q_phone').value || '(no phone)';
-  const email = document.getElementById('q_email').value || '(no email)';
-  const address = document.getElementById('q_address').value || '(no address)';
-  const desc = document.getElementById('q_desc').value || '(no description)';
-  const types = Array.from(document.querySelectorAll('#workChips .chip.sel')).map(c => c.dataset.v).join(', ') || '(not specified)';
-  const nPhotos = document.getElementById('q_photos').files.length;
+  const name =
+    document.getElementById('q_name').value || '(no name)';
+
+  const phone =
+    document.getElementById('q_phone').value || '(no phone)';
+
+  const email =
+    document.getElementById('q_email').value || '(no email)';
+
+  const address =
+    document.getElementById('q_address').value || '(no address)';
+
+  const desc =
+    document.getElementById('q_desc').value || '(no description)';
+
+  const types = Array.from(
+    document.querySelectorAll('#workChips .chip.sel')
+  ).map(c => c.dataset.v).join(', ') || '(not specified)';
+
+  const nPhotos =
+    document.getElementById('q_photos').files.length;
+
   let msg = "Quote Request - Pure Tone Painting\n\n";
+
   msg += "Name: " + name + "\n";
   msg += "Phone: " + phone + "\n";
   msg += "Email: " + email + "\n";
   msg += "Address: " + address + "\n";
   msg += "Job type: " + types + "\n";
   msg += "Description: " + desc + "\n";
-  if (nPhotos > 0) msg += "\n(Please attach " + nPhotos + " photo(s) manually)";
+
+  if (nPhotos > 0) {
+    msg += "\n(Please attach " + nPhotos + " photo(s) manually)";
+  }
+
   return msg;
 }
 
+// SEND QUOTE BY EMAIL
 document.getElementById('sendEmail').addEventListener('click', () => {
   const msg = buildMessage();
-  const subject = encodeURIComponent("Quote Request - Pure Tone Painting");
+  const subject = encodeURIComponent(
+    "Quote Request - Pure Tone Painting"
+  );
   const body = encodeURIComponent(msg);
-  window.location.href = `mailto:puretone.oz@gmail.com?subject=${subject}&body=${body}`;
+
+  window.location.href =
+    `mailto:puretone.oz@gmail.com?subject=${subject}&body=${body}`;
 });
 
+// SEND QUOTE BY WHATSAPP
 document.getElementById('sendWA').addEventListener('click', () => {
   const msg = buildMessage();
-  window.open(`https://wa.me/61406292715?text=${encodeURIComponent(msg)}`, '_blank');
+
+  window.open(
+    `https://wa.me/61406292715?text=${encodeURIComponent(msg)}`,
+    '_blank'
+  );
 });
 </script>
 
